@@ -44,6 +44,7 @@ openddil-customer-bundle-example/
 ├── ontology/
 │   ├── asset_identity_aliases.yaml          ← dis: + sim_a: placeholder aliases
 │   └── platform_variant_aliases.yaml        ← sim_a: placeholder variants
+├── label-policy/                            ← held label policies and their index
 ├── k8s/
 │   ├── tier-node-values.yaml                ← tier presentation node values
 │   └── egress-values.yaml                   ← kinds, destinations, routes

@@ -99,6 +99,19 @@ classes:
     required: true
     status: present
 
+  - id: label-policies
+    purpose: >
+      The label policies a deployment holds (ADR-0055), and the index naming
+      the active one. The PEP, the ingest stamp and the store's declare script
+      read the same index.
+    path: label-policy/
+    required: false
+    status: present
+    notes: >
+      Holds the nation-only policy as a declared file, so rows stored before a
+      second dimension keep the policy they were keyed under. The chart does
+      not mount it yet.
+
   # --- declared, not yet twinned --------------------------------------------
   # Each of these is an artifact class the seam is known to carry. Absence
   # here is a parity gap, not an argument that the class does not exist.
