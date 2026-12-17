@@ -78,7 +78,7 @@ to find its own assets when invoked from inside `openddil-demo`.
 Overlays the OSS base. The OSS base references
 `image: ghcr.io/edgy-solutions/openddil/...:latest` for OpenDDIL
 services. Connect containers in this overlay use
-`docker.redpanda.com/redpandadata/connect:latest`.
+`docker.redpanda.com/redpandadata/connect:4.91.0`.
 
 NEVER add a `build:` to `docker-compose.customer.yml`. Source mounts
 for dev hot-reload of OSS services live in

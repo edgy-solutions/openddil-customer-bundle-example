@@ -1,0 +1,23 @@
+name: Redpanda image pins
+
+# Fails when a Compose file names a Redpanda image (broker, Connect or
+# Console) without a fixed version: no tag, latest, a short tag or a tag set
+# from a variable. It also fails on a broker at 26.3 or later. No Redpanda
+# component goes to 26.3 or later. The rules are in the script's header.
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Redpanda image pins in Compose files
+        run: bash scripts/check-redpanda-image-pins.sh
