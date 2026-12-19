@@ -69,7 +69,7 @@ services:
 
   # AMQP → Kafka transport (no shape change).
   redpanda-connect-sim-a-amqp:
-    image: docker.redpanda.com/redpandadata/connect:latest
+    image: ghcr.io/warpstreamlabs/bento:1.23.0@sha256:a5f9ae46fd29216e23004e0ae2c8a606942807a939a60f2b036a746edf8831b1
     container_name: openddil-demo-connect-sim-a-amqp
     volumes:
       - ../openddil-customer-bundle-example/connect/connect-sim-a-amqp.yaml:/connect.yaml:ro
@@ -91,7 +91,7 @@ services:
   # The private overlay brings its own Connect container for proprietary;
   # both publish to raw-sensor-stream (multi-producer pattern).
   redpanda-connect-customer:
-    image: docker.redpanda.com/redpandadata/connect:latest
+    image: ghcr.io/warpstreamlabs/bento:1.23.0@sha256:a5f9ae46fd29216e23004e0ae2c8a606942807a939a60f2b036a746edf8831b1
     container_name: openddil-demo-connect-customer
     volumes:
       - ../openddil-customer-bundle-example/connect/openddil-customer-connect.yaml:/connect.yaml:ro
@@ -116,7 +116,7 @@ services:
 
   # Kafka → AMQP egress for System B (placeholder vocabulary).
   redpanda-connect-egress:
-    image: docker.redpanda.com/redpandadata/connect:latest
+    image: ghcr.io/warpstreamlabs/bento:1.23.0@sha256:a5f9ae46fd29216e23004e0ae2c8a606942807a939a60f2b036a746edf8831b1
     container_name: openddil-demo-connect-egress
     ports:
       - "4197:4197"

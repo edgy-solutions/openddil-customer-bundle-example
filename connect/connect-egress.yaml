@@ -25,7 +25,7 @@ input:
     topics: [ "asset-logistics-status" ]
     consumer_group: "connect-system-b-egress"
     # We want to ship NEW messages to System B, not replay history at startup.
-    start_offset: latest
+    start_from_oldest: false
 
 pipeline:
   threads: 2

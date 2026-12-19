@@ -17,8 +17,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OVERLAY="$(cd "$HERE/../.." && pwd)"
 MAPPING="$OVERLAY/dynamic-mappings/sample-sensor-mapping.yaml"
 BIN_DIR="$HERE/.bin"
-CONNECT="$BIN_DIR/redpanda-connect"
-VERSION="${CONNECT_VERSION:-4.91.0}"   # pinned; matches the chart's connect image
+BENTO="${BENTO_BIN:-$BIN_DIR/bento}"   # BENTO_BIN: use a local binary instead of the pinned download
+VERSION="${BENTO_VERSION:-1.23.0}"   # pinned; matches the chart's relay image
 
 CONFORMANCE="$HERE/conformance.yaml"
 
@@ -69,29 +69,44 @@ resolve_proto_dir() {
 }
 
 
+# The tarball is downloaded to a file, checked against a pinned sha256 and only
+# then extracted. Any other version, os or arch fails closed. Hashes are those
+# of the v1.23.0 release assets (bento_1.23.0_checksums.txt).
 fetch_binary() {
-  [ -x "$CONNECT" ] && return 0
+  [ -x "$BENTO" ] && return 0
   mkdir -p "$BIN_DIR"
-  local os arch url
+  local os arch want url tgz
   os="$(uname -s | tr '[:upper:]' '[:lower:]')"
   case "$(uname -m)" in
     x86_64|amd64) arch=amd64 ;;
     aarch64|arm64) arch=arm64 ;;
     *) echo "unsupported arch: $(uname -m)" >&2; return 1 ;;
   esac
-  url="https://github.com/redpanda-data/connect/releases/download/v${VERSION}/redpanda-connect_${VERSION}_${os}_${arch}.tar.gz"
-  echo "fetching redpanda-connect ${VERSION} (${os}/${arch})"
-  curl -fsSL "$url" | tar -xz -C "$BIN_DIR" redpanda-connect || {
-    echo "fetch failed: $url" >&2; return 1; }
-  chmod +x "$CONNECT"
+  [ "$VERSION" = "1.23.0" ] || { echo "no pinned sha256 for version $VERSION" >&2; return 1; }
+  case "${os}_${arch}" in
+    linux_amd64)  want=b34c10a3f215458a20cfa96c1ef5c639cb6033425e5249ca647a542ec40bbb56 ;;
+    linux_arm64)  want=457bfa6f9fdb64b9b41adde30d5b193f7bd7394d2bb6d30a1161f4f4ae8f6f83 ;;
+    darwin_amd64) want=a42e6a68098a580968e92c87d0660eaf49d9fd824f90cabb6950e7415af35396 ;;
+    darwin_arm64) want=f61f2cf653a35b65d77489bb783a9281d1effbaa41b3ca4a81e4aded915d520c ;;
+    *) echo "no pinned sha256 for ${os}/${arch}" >&2; return 1 ;;
+  esac
+  tgz="$WORK/bento.tar.gz"
+  url="https://github.com/warpstreamlabs/bento/releases/download/v${VERSION}/bento_${VERSION}_${os}_${arch}.tar.gz"
+  echo "fetching bento ${VERSION} (${os}/${arch})"
+  curl -fsSL -o "$tgz" "$url" || { echo "fetch failed: $url" >&2; return 1; }
+  echo "$want  $tgz" | sha256sum -c - >/dev/null 2>&1 || \
+    echo "$want  $tgz" | shasum -a 256 -c - >/dev/null 2>&1 || {
+      echo "sha256 mismatch for $url (want $want); refusing to extract" >&2; return 1; }
+  tar -xzf "$tgz" -C "$BIN_DIR" bento || return 1
+  chmod +x "$BENTO"
 }
 
 fetch_binary || exit 1
 
-# `connect run` is chatty on stderr and emits lifecycle lines; only stdout
+# `bento run` is chatty on stderr and emits lifecycle lines; only stdout
 # carries the mapped document.
 run_case() {
-  "$CONNECT" run -r "$MAPPING" "$HERE/harness.yaml" \
+  "$BENTO" run -r "$MAPPING" "$HERE/harness.yaml" \
     < "$1" 2>/dev/null | head -1
 }
 
@@ -115,7 +130,7 @@ for dir in "$HERE"/cases/*/; do
   fi
 
   # Normalise key order so a diff reports semantic change, not serialisation
-  # order. Without this the suite fails on a Connect upgrade that reorders
+  # order. Without this the suite fails on an engine upgrade that reorders
   # keys, which is noise dressed as a regression.
   norm_actual="$(printf '%s' "$actual" | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin), sort_keys=True, indent=2))')"
 
@@ -196,7 +211,7 @@ for dir in "$HERE"/cases/*/; do
   fi
   export CONFORMANCE_MESSAGE
 
-  verdict="$("$CONNECT" run "$CONFORMANCE" < "$WORK/$name.json" 2>/dev/null | head -1)"
+  verdict="$("$BENTO" run "$CONFORMANCE" < "$WORK/$name.json" 2>/dev/null | head -1)"
   case "$verdict" in
     CONFORMANCE_OK)
       echo "  ok   $name → $CONFORMANCE_MESSAGE"; cpass=$((cpass + 1)) ;;
