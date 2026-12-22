@@ -102,7 +102,7 @@ def bring_up(*, build: bool = False, timeout_s: int = 300) -> int:
 EXPECTED_RUNNING = [
     "redpanda-edge",
     "openddil-sensor-ingest",
-    "relay",
+    "relay-01",          # the demo's edge-01 relay (it runs relay-01..03)
     "faust-edge",
     "restate-server",
     "restate-hub",
