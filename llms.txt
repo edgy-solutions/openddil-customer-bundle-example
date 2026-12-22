@@ -26,11 +26,11 @@ bundle outside the `openddil/` workspace.
 ## Key Files
 
 - `docker-compose.customer.yml` — adds `rabbitmq`, `sim-a` AMQP
-  publisher, `redpanda-connect-sim-a-amqp` (AMQP→Kafka), and the
-  System B egress Connect container.
-- `connect/openddil-customer-connect.yaml` — sim-a Bronze→Silver
-  Connect pipeline.
-- `connect/connect-egress.yaml` — Kafka→AMQP egress for System B.
+  publisher, `relay-sim-a-amqp` (AMQP→Kafka), and the
+  System B egress relay container.
+- `relay/openddil-customer-relay.yaml` — sim-a Bronze→Silver
+  relay pipeline.
+- `relay/relay-egress.yaml` — Kafka→AMQP egress for System B.
 - `dynamic-mappings/sim-a-mapping.yaml` — placeholder sim-a Bloblang.
 - `dynamic-mappings/egress/system-b-egress.yaml` — default egress
   envelope (OK/DEGRADED/CRITICAL vocab).
@@ -38,7 +38,7 @@ bundle outside the `openddil/` workspace.
   vocabulary (FMC/PMC/NMC) for the same envelope.
 - `ontology/asset_identity_aliases.yaml`,
   `ontology/platform_variant_aliases.yaml` — placeholder dis+sim_a
-  aliases. Layer over the OSS base via bind-mount in the Connect
+  aliases. Layer over the OSS base via bind-mount in the relay
   containers.
 - `k8s/egress-values.yaml` — sample egress kinds, destinations, routes and
   their assembler, intake and forwarder entries, layered on
@@ -77,7 +77,7 @@ to find its own assets when invoked from inside `openddil-demo`.
 
 Overlays the OSS base. The OSS base references
 `image: ghcr.io/edgy-solutions/openddil/...:latest` for OpenDDIL
-services. Connect containers in this overlay use
+services. Relay containers in this overlay use
 `ghcr.io/warpstreamlabs/bento`, pinned by digest.
 
 NEVER add a `build:` to `docker-compose.customer.yml`. Source mounts

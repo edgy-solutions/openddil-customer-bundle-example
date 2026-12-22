@@ -51,7 +51,7 @@ def main() -> None:
 
     if not received:
         fail_(NAME, "no messages on battle-mgmt.asset-status; verify "
-                    "redpanda-connect-egress is running and bound")
+                    "relay-egress is running and bound")
 
     # Find at least one message for ASSET with the default vocabulary applied
     candidates = [r for r in received

@@ -108,8 +108,8 @@ Run this BEFORE:
 - Pushing a Silver schema change in `openddil-contracts/proto/openddil/telemetry/v1/telemetry.proto`.
 - Pushing an overlay Bloblang change in
   `openddil-customer-bundle-example/dynamic-mappings/`.
-- Merging a PR that touches `openddil-base-connect.yaml` or any
-  Connect-pipeline file.
+- Merging a PR that touches `openddil-base-relay.yaml` or any
+  relay-pipeline file.
 
 When the OSS Silver schema changes, the integration runner is the gate
 that proves the overlay still composes against the new schema. When

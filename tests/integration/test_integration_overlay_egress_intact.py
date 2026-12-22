@@ -8,7 +8,7 @@ JSON, and verifies every customer-overlay-promised field is present.
 What this catches:
   - Someone changes `system-b-egress.yaml` and drops a required field
   - Someone renames the vocabulary label without updating the match table
-  - The egress Connect pipeline regresses (e.g., protobuf-to-json
+  - The egress relay pipeline regresses (e.g., protobuf-to-json
     processor stops emitting structured output)
   - The egress AMQP routing key contract breaks
 """

@@ -14,7 +14,7 @@
 #
 # THE ENCODE STEP IS COPIED FROM PRODUCTION ON PURPOSE.
 # `protobuf: operator: from_json` inside a `try:` with a `catch:` is exactly
-# what connect/openddil-customer-connect.yaml does before publishing to
+# what relay/openddil-customer-relay.yaml does before publishing to
 # raw-sensor-stream. Reproducing the shape rather than approximating it is
 # what makes a pass here mean "the real ingress would accept this" instead
 # of "some encoder somewhere accepted this".
@@ -26,7 +26,7 @@
 # ⚠ THE PROTO TREE IS SUPPLIED AT RUN TIME, NOT PINNED HERE.
 # `CONFORMANCE_PROTO_DIR` must be exported by the caller; run.sh resolves it
 # (see `resolve_proto_dir` there, which prints the tree it chose and why).
-# Connect performs environment interpolation on the config file itself, so
+# Bento performs environment interpolation on the config file itself, so
 # nothing rewrites this file — it is read as-is with the environment
 # supplying the path.
 #

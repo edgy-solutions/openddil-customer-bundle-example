@@ -5,24 +5,26 @@ logger:
 
 http:
   enabled: true
-  address: 0.0.0.0:4198   # avoid clash with the OSS connect-egress (4197) and main (4196)
+  address: 0.0.0.0:4198   # avoid clash with the OSS relay-egress (4197) and main (4196)
 
 # =============================================================================
 # Example overlay: sim-a Bronze → Silver translation
 # =============================================================================
-# This Connect container handles ONLY the sim-a feed:
+# This relay container handles ONLY the sim-a feed:
 #   ingress-sim-a-raw → sim_a_mapping → raw-sensor-stream
 #
 # Other overlays (e.g., a private customer bundle handling proprietary HTTP)
-# bring their OWN Connect container so each overlay is independently
-# composable. The OSS redpanda-connect container handles ingress-dis-raw
-# and the diagnostic HTTP endpoint. All Connect containers publish to the
+# bring their OWN relay container so each overlay is independently
+# composable. The OSS relay container handles ingress-dis-raw
+# and the diagnostic HTTP endpoint. All relay containers publish to the
 # same Silver topic (raw-sensor-stream) — multi-producer pattern.
 # =============================================================================
 input:
   kafka_franz:
     seed_brokers: [ "redpanda-edge-01:9092" ]
     topics: [ "ingress-sim-a-raw" ]
+    # Pinned literal: kept from before the relay rename so the existing
+    # group offsets / consumer identity carry over. Do not rename.
     consumer_group: "connect-sim-a-mapper"
     start_from_oldest: true
 

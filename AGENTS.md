@@ -46,7 +46,7 @@ This example is the template they fork from.
   *example* of a private bundle structure, not at any specific real one.
 - ❌ **Never add a `build:` directive** to `docker-compose.customer.yml`.
   This overlay only references registry images (`ghcr.io/...`) and
-  bind-mounts source files for Connect configs. The OSS base+override
+  bind-mounts source files for relay configs. The OSS base+override
   pattern stays unchanged.
 - ❌ **Never break the cross-import contract.** The private bundles
   cross-import `_example_helpers.py` for OSS generic plumbing and
@@ -62,7 +62,7 @@ openddil-customer-bundle-example/
 ├── README.md
 ├── LICENSE                                  ← MIT
 ├── docker-compose.customer.yml              ← rabbitmq + sim-a + egress
-├── connect/                                 ← Redpanda Connect configs
+├── relay/                                   ← Bento relay configs
 ├── dynamic-mappings/                        ← Bloblang Bronze→Silver + egress
 ├── ontology/                                ← placeholder asset+variant aliases
 ├── schemas/                                 ← empty; private bundles ship their own

@@ -2,7 +2,7 @@
 # OpenDDIL Platform Variant Aliases — EXAMPLE OVERLAY (publishable)
 # =============================================================================
 # Mounted OVER the OSS file at /ontology/platform_variant_aliases.yaml in
-# the example overlay's Connect container. Placeholder content for the
+# the example overlay's relay container. Placeholder content for the
 # sim-a feed only.
 #
 # Real customer aliases live in private overlays (e.g.,

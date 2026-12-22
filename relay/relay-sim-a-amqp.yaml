@@ -1,15 +1,15 @@
 # =============================================================================
-# Redpanda Connect — System A AMQP ingress (Phase 3.5)
+# Bento relay — System A AMQP ingress (Phase 3.5)
 # =============================================================================
 # Tiny pipeline: AMQP → Kafka raw passthrough.
 #
 # This replaces the previous sim_a_ingestor.py Python sidecar. Per the
-# Phase 3.5 architectural principle "Connect at the protocol boundary;
+# Phase 3.5 architectural principle "the relay at the protocol boundary;
 # Bloblang at the shape boundary", AMQP→Kafka transport is exactly what
-# Redpanda Connect was built for — no Python is required.
+# Bento was built for — no Python is required.
 #
 # The downstream Bloblang translation (sim-a-mapping.yaml) runs in the
-# main `redpanda-connect` container against `ingress-sim-a-raw`, exactly
+# main `relay` container against `ingress-sim-a-raw`, exactly
 # as it did when the sidecar fronted that topic.
 # =============================================================================
 logger:
@@ -26,6 +26,8 @@ input:
     urls:
       - "amqp://openddil:openddil@rabbitmq:5672/"
     queue: openddil.sim-a.ingress
+    # Pinned literal: kept from before the relay rename so the existing
+    # group offsets / consumer identity carry over. Do not rename.
     consumer_tag: openddil-connect-sim-a
     prefetch_count: 64
 
