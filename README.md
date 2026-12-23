@@ -99,6 +99,17 @@ py -3 openddil/openddil-customer-bundle-example/tests/integration/run_all.py
 `openddil-customer-bundle-<customer>/README.md`. Multiple overlays
 layer via additional `-f` flags on the same `docker compose` command.
 
+An overlay must not publish a host port the base, or another overlay in
+the same command, already publishes: `docker compose config` accepts the
+clash and `up` then fails on the second container. For the base and this
+overlay, CI checks it (`tools/check_host_ports.py`, run by the Compose
+Validate workflow). To check any combination by hand, with nothing started:
+
+```bash
+docker compose -f <base> -f <overlay> config --format json \
+  | python3 openddil/openddil-customer-bundle-example/tools/check_host_ports.py
+```
+
 ## Lifecycle — forking for a real customer
 
 1. Copy this whole directory to `openddil-customer-bundle-<customer>/`.

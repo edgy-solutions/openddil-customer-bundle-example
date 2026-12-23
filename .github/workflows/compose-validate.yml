@@ -54,3 +54,30 @@ jobs:
             -f docker-compose.yml \
             -f ../openddil-customer-bundle-example/docker-compose.customer.yml \
             config --quiet
+
+      # `config` accepts two services that publish one host port; the clash
+      # shows only at `up`, when the second container cannot bind. This reads
+      # the resolved project and fails on one. Nothing is started.
+      - name: No host port published twice (OSS + overlay)
+        working-directory: openddil/openddil-demo
+        run: |
+          set -o pipefail
+          docker compose \
+            -f docker-compose.yml \
+            -f ../openddil-customer-bundle-example/docker-compose.customer.yml \
+            config --format json \
+            | python3 ../openddil-customer-bundle-example/tools/check_host_ports.py
+
+  # The checker's own cases, on small projects. No docker.
+  host-port-check-tests:
+    runs-on: ubuntu-latest
+    steps:
+      # The same commits and tool versions as tests-relay-ids.yml.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install "pytest>=8.0"
+      - name: Host port checker cases
+        run: python -m pytest -q -p no:cacheprovider tests/test_host_ports_unique.py
