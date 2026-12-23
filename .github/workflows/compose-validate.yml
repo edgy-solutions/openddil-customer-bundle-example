@@ -58,12 +58,20 @@ jobs:
       # `config` accepts two services that publish one host port; the clash
       # shows only at `up`, when the second container cannot bind. This reads
       # the resolved project and fails on one. Nothing is started.
+      # Two file sets: the two files the README's command names, and the
+      # three the integration runner starts (it adds the base's override).
       - name: No host port published twice (OSS + overlay)
         working-directory: openddil/openddil-demo
         run: |
           set -o pipefail
           docker compose \
             -f docker-compose.yml \
+            -f ../openddil-customer-bundle-example/docker-compose.customer.yml \
+            config --format json \
+            | python3 ../openddil-customer-bundle-example/tools/check_host_ports.py
+          docker compose \
+            -f docker-compose.yml \
+            -f docker-compose.override.yml \
             -f ../openddil-customer-bundle-example/docker-compose.customer.yml \
             config --format json \
             | python3 ../openddil-customer-bundle-example/tools/check_host_ports.py

@@ -99,11 +99,17 @@ py -3 openddil/openddil-customer-bundle-example/tests/integration/run_all.py
 `openddil-customer-bundle-<customer>/README.md`. Multiple overlays
 layer via additional `-f` flags on the same `docker compose` command.
 
+Host ports this overlay publishes, all set in `docker-compose.customer.yml`:
+5672 and 15672 (RabbitMQ and its management page) and 4199 (the egress
+relay's HTTP port). Inside the project the egress relay still listens on
+4197; host port 4197 belongs to the base's `cm-intake-01`.
+
 An overlay must not publish a host port the base, or another overlay in
 the same command, already publishes: `docker compose config` accepts the
 clash and `up` then fails on the second container. For the base and this
 overlay, CI checks it (`tools/check_host_ports.py`, run by the Compose
-Validate workflow). To check any combination by hand, with nothing started:
+Validate workflow), with and without the base's `docker-compose.override.yml`,
+which the integration runner adds. To check any combination by hand, with nothing started:
 
 ```bash
 docker compose -f <base> -f <overlay> config --format json \

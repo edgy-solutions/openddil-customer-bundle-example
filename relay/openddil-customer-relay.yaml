@@ -5,7 +5,11 @@ logger:
 
 http:
   enabled: true
-  address: 0.0.0.0:4198   # avoid clash with the OSS relay-egress (4197) and main (4196)
+  # 4198 is this relay's HTTP port inside its container; the overlay does
+  # not publish it on the host. The number only keeps it apart from the
+  # base's main relay (4196) and the egress relay (4197 in its container,
+  # published as host port 4199: see docker-compose.customer.yml).
+  address: 0.0.0.0:4198
 
 # =============================================================================
 # Example overlay: sim-a Bronze → Silver translation

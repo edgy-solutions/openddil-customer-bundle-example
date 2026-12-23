@@ -43,6 +43,22 @@ def test_same_container_port_on_different_host_ports_is_no_clash():
     assert chp.clashes(project) == []
 
 
+def test_a_published_port_given_as_a_number_is_read_like_its_text():
+    # `config --format json` writes the published port as text; a project
+    # written by hand, or by another tool, may hold a number.
+    number = {"mode": "ingress", "target": 4197, "protocol": "tcp", "published": 4197}
+    project = _project(a=[number], b=[_port(4197)])
+    assert chp.clashes(project) == ["host port 4197/tcp is published by a, b"]
+    assert chp.clashes(_project(a=[number], b=[dict(number, published=4199)])) == []
+
+
+@pytest.mark.parametrize("value", [4197.5, True, [4197]])
+def test_a_published_port_that_is_no_whole_number_is_refused(value):
+    entry = {"mode": "ingress", "target": 4197, "protocol": "tcp", "published": value}
+    with pytest.raises(chp.InputError):
+        chp.publishes(_project(a=[entry]))
+
+
 def test_three_services_on_one_port_give_one_line_naming_all_three():
     project = _project(a=[_port(9000)], b=[_port(9000)], c=[_port(9000)])
     assert chp.clashes(project) == ["host port 9000/tcp is published by a, b, c"]
