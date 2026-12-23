@@ -1,0 +1,35 @@
+name: Tests (relay consumer identities)
+
+# The relay's two consumer groups and its AMQP consumer tag are the broker's
+# record of what the relay has read. tests/test_relay_ids_unchanged.py holds
+# their values as literals and fails if a rename reaches one. It reads the
+# three relay configs and starts nothing.
+on:
+  push:
+    branches: [ "master" ]
+    paths:
+      - "relay/**"
+      - "tests/test_relay_ids_unchanged.py"
+      - ".github/workflows/tests-relay-ids.yml"
+  pull_request:
+    branches: [ "master" ]
+    paths:
+      - "relay/**"
+      - "tests/test_relay_ids_unchanged.py"
+      - ".github/workflows/tests-relay-ids.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install pytest==9.2.0 pyyaml==6.0.5
+      - name: Relay consumer identities unchanged
+        run: python -m pytest -q -p no:cacheprovider -rs tests/test_relay_ids_unchanged.py
