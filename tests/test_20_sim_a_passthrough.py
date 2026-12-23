@@ -5,8 +5,8 @@ Publish a System A message to RabbitMQ exchange sim-a.entity-state. Verify
 it appears unchanged on Kafka topic ingress-sim-a-raw (no translation,
 just transport).
 
-The transport is now handled by Redpanda Connect's amqp_0_9 input
-(redpanda-connect-sim-a-amqp container), which replaced the Python sidecar
+The transport is now handled by Bento's amqp_0_9 input
+(relay-sim-a-amqp container), which replaced the Python sidecar
 in Phase 3.5. The Bloblang translation downstream is verified in test_21.
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ def main() -> None:
 
     if not matching:
         fail_(NAME, "no SIM-A-TEST20 record on ingress-sim-a-raw — verify the "
-                    "Connect amqp_0_9 input is consuming "
+                    "Relay amqp_0_9 input is consuming "
                     "openddil.sim-a.ingress")
 
     key, payload = matching[-1]
@@ -70,7 +70,7 @@ def main() -> None:
                       "subsystems", "position", "callsign", "timestamp"):
         if required not in payload:
             fail_(NAME, f"native field {required!r} missing from passthrough; "
-                        f"sidecar/connect should NOT translate")
+                        f"sidecar/relay should NOT translate")
 
     pass_(NAME, f"AMQP->Kafka passthrough OK; key={key.decode()} "
                 f"fields={sorted(payload.keys())[:5]}...")

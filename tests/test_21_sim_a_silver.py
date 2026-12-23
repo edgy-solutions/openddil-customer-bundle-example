@@ -74,7 +74,7 @@ def main() -> None:
             break
     if found is None:
         fail_(NAME, "no sim-a-v1 Silver event with callsign=IRON-LEAD-T21; "
-                    "verify sim-a-mapping.yaml is loaded by redpanda-connect")
+                    "verify sim-a-mapping.yaml is loaded by the relay")
 
     if found.asset.asset_id != "USA-ARMY-1HBCT-M1A2-4773":
         fail_(NAME, f"asset_id not reconciled via aliases: "

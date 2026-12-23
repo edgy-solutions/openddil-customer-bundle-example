@@ -102,7 +102,7 @@ def bring_up(*, build: bool = False, timeout_s: int = 300) -> int:
 EXPECTED_RUNNING = [
     "redpanda-edge",
     "openddil-sensor-ingest",
-    "redpanda-connect",
+    "relay-01",          # the demo's edge-01 relay (it runs relay-01..03)
     "faust-edge",
     "restate-server",
     "restate-hub",
@@ -110,9 +110,9 @@ EXPECTED_RUNNING = [
     "logistics-fusion-service",
     # example overlay (this bundle) — sim-a + System B egress
     "rabbitmq",
-    "redpanda-connect-sim-a-amqp",
-    "redpanda-connect-customer",
-    "redpanda-connect-egress",
+    "relay-sim-a-amqp",
+    "relay-customer",
+    "relay-egress",
 ]
 
 # One-shot containers expected to exit 0.

@@ -10,9 +10,8 @@ name: Bloblang golden files
 # No broker, no daemon, no containers. That is the whole reason this can run
 # on every push where the integration suite cannot.
 #
-# Redpanda Connect's `test` subcommand was verified NOT to exist in the
-# pinned distribution, so golden-file diffing is the mechanism rather than a
-# fallback.
+# The runner fetches the pinned Bento 1.23.0 tarball and checks its sha256
+# before extracting. Golden-file diffing stays the mechanism.
 
 on:
   push:
@@ -63,7 +62,7 @@ jobs:
           path: .contracts
 
       # The runner image ships python3; the harness uses it only to normalise
-      # key order before diffing, so a Connect upgrade that reorders keys
+      # key order before diffing, so an engine upgrade that reorders keys
       # reports as unchanged rather than as a regression.
       - name: Run golden-file mappings
         env:

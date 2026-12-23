@@ -46,11 +46,11 @@ classes:
 
   # --- present today ---------------------------------------------------------
 
-  - id: connect
+  - id: relay
     purpose: >
-      Redpanda Connect pipeline definitions binding a deployment's transports
+      Bento pipeline definitions binding a deployment's transports
       (AMQP, HTTP, file) to OpenDDIL ingress topics.
-    path: connect/
+    path: relay/
     required: true
     status: present
 

@@ -1,7 +1,7 @@
 processor_resources:
   # NOTE: the label is intentionally `system_b_egress_mapping` (same as the
   # default file) so the swap is a simple file replacement at
-  # /mappings/system-b-egress.yaml — Connect's resource lookup is by label,
+  # /mappings/system-b-egress.yaml — Bento's resource lookup is by label,
   # not filename. The vocabulary `match` block below is the only difference.
   - label: system_b_egress_mapping
     mapping: |
@@ -14,7 +14,7 @@ processor_resources:
       # default, mount THIS file as
       #   /mappings/system-b-egress.yaml
       # via a docker-compose volume override, or edit the resource label
-      # in connect-egress.yaml to reference `system_b_egress_mapping_fmc`.
+      # in relay-egress.yaml to reference `system_b_egress_mapping_fmc`.
       # Either way: no code, no rebuild.
       # =========================================================================
 

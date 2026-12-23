@@ -32,10 +32,10 @@ openddil-customer-bundle-example/
 ├── README.md (this file)
 ├── LICENSE                                  ← TBD, match OSS repos
 ├── docker-compose.customer.yml              ← rabbitmq + sim-a + egress only
-├── connect/
-│   ├── openddil-customer-connect.yaml       ← sim-a Bronze → Silver
-│   ├── connect-sim-a-amqp.yaml              ← AMQP → Kafka transport (sim-a)
-│   └── connect-egress.yaml                  ← Kafka → AMQP egress (System B)
+├── relay/
+│   ├── openddil-customer-relay.yaml       ← sim-a Bronze → Silver
+│   ├── relay-sim-a-amqp.yaml              ← AMQP → Kafka transport (sim-a)
+│   └── relay-egress.yaml                  ← Kafka → AMQP egress (System B)
 ├── dynamic-mappings/
 │   ├── sim-a-mapping.yaml                   ← placeholder sim-a shape → Silver
 │   └── egress/
@@ -115,7 +115,7 @@ layer via additional `-f` flags on the same `docker compose` command.
    ICD.
 6. If the real customer has a non-AMQP feed (HTTP, custom protocol):
    - Add a `sensor-ingest/<feed>_ingestor.py` Python sidecar.
-   - Add a Connect Bronze→Silver config in `connect/`.
+   - Add a relay Bronze→Silver config in `relay/`.
    - Add the corresponding service block to `docker-compose.customer.yml`.
 7. Optionally split into a private bundle (proprietary content) +
    public-template-stripped-clean bundle (just the structure, no
@@ -127,7 +127,7 @@ layer via additional `-f` flags on the same `docker compose` command.
 
 Customer ICDs and reference rosters are encumbered (NDA, contract). The
 OSS demo and architecture must remain freely shareable. The overlay
-pattern lets the OSS code show the architecture (Connect at protocol
+pattern lets the OSS code show the architecture (the relay at protocol
 boundary, Bloblang at shape boundary, generic Silver everywhere)
 without shipping anything customer-controlled.
 

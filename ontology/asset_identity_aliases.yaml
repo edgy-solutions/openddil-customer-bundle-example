@@ -3,7 +3,7 @@
 # =============================================================================
 # Complete superset of openddil-contracts/ontology/asset_identity_aliases.yaml
 # plus the EXAMPLE feed sections (sim_a:). Mounted OVER the OSS file at
-# /ontology/asset_identity_aliases.yaml in the example overlay's Connect
+# /ontology/asset_identity_aliases.yaml in the example overlay's relay
 # container.
 #
 # All entries here are placeholder. Real customer aliases live in private

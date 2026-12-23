@@ -1,0 +1,45 @@
+name: Tests (relay consumer identities)
+
+# The relay's two consumer groups and its AMQP consumer tag are the broker's
+# record of what the relay has read. tests/test_relay_ids_unchanged.py holds
+# their values as literals and fails if a rename reaches one. It reads the
+# three relay configs and starts nothing.
+on:
+  push:
+    branches: [ "master" ]
+    paths:
+      - "relay/**"
+      - "tests/test_relay_ids_unchanged.py"
+      - ".github/workflows/tests-relay-ids.yml"
+  pull_request:
+    branches: [ "master" ]
+    paths:
+      - "relay/**"
+      - "tests/test_relay_ids_unchanged.py"
+      - ".github/workflows/tests-relay-ids.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      # v4 and v5 are the lines this repository's other workflows name by tag.
+      # The two commits are the ones the chart repository's relay image job
+      # pins for the same lines; they were copied from there, and nothing was
+      # read anew for this workflow.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      # PyYAML at the version the chart repository's jobs run. pytest at the
+      # one release the demo repository's edge trial unit workflow installs
+      # (on a branch of that repository, not on its default branch yet). One
+      # release, not a floor: a floor with no upper bound would take the
+      # newest release on each run, and a red run could then be the runner's
+      # change and not this repository's.
+      - name: Install
+        run: pip install pytest==9.2.0 pyyaml==6.0.2
+      - name: Relay consumer identities unchanged
+        run: python -m pytest -q -p no:cacheprovider -rs tests/test_relay_ids_unchanged.py

@@ -46,7 +46,7 @@ def _restart_egress() -> None:
     # the example overlay compose, not openddil-demo's base. Restarting
     # by container name avoids needing every `-f` flag in scope.
     subprocess.run(
-        ["docker", "restart", "openddil-demo-connect-egress"],
+        ["docker", "restart", "openddil-demo-relay-egress"],
         capture_output=True, timeout=30, text=True,
     )
 
@@ -61,7 +61,7 @@ def main() -> None:
     shutil.copyfile(DEFAULT_FILE, BACKUP_FILE)
     shutil.copyfile(FMC_FILE, DEFAULT_FILE)
     _restart_egress()
-    time.sleep(8)  # let Connect re-load
+    time.sleep(8)  # let the relay re-load
 
     try:
         try:
@@ -83,7 +83,7 @@ def main() -> None:
         if not received:
             fail_(NAME, "no egress messages after vocabulary swap; verify "
                         "the FMC mapping has label `system_b_egress_mapping` "
-                        "and connect-egress reloaded")
+                        "and relay-egress reloaded")
 
         candidates = [r for r in received
                        if isinstance(r["body"], dict)

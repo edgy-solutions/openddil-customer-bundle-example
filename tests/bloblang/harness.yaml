@@ -5,10 +5,10 @@
 # `-r` at run time, so this harness is mapping-agnostic and the same file
 # tests every mapping the overlay ships.
 #
-# WHY GOLDEN FILES AND NOT `connect test`:
-# Redpanda Connect's `test` subcommand was verified NOT to exist in the
-# pinned distribution — checked, not assumed. Golden-file diffing needs
-# nothing but the binary itself.
+# WHY GOLDEN FILES AND NOT THE ENGINE'S `test` SUBCOMMAND:
+# When this harness was written, the engine image then in use was verified
+# to have no `test` subcommand. Bento does ship one, but golden-file diffing
+# stays: it needs nothing but the binary.
 #
 # ⚠ THIS SUITE TESTS ONE LAYER ABOVE THE ONE THAT CAN FAIL — AND THE LAYER
 # BELOW IT IS NOW COVERED SEPARATELY.
