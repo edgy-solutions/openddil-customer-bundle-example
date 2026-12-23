@@ -142,3 +142,5 @@ never published.
 - [`openddil-customer-bundle-customer-overlay/`](../openddil-customer-bundle-customer-overlay/) —
   a real private bundle showing the proprietary HTTP-feed pattern.
   **DO NOT PUBLISH** that one; it has the real customer SensorMessage schema.
+
+The CI workflow `SBOM` (`.github/workflows/sbom.yml`) generates a CycloneDX JSON software bill of materials for the source tree on every pull request and on pushes to the default branch. Download it from the run's artifacts as `sbom-source.cdx.json`.
