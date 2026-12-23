@@ -119,7 +119,10 @@ services:
     image: ghcr.io/warpstreamlabs/bento:1.23.0@sha256:a5f9ae46fd29216e23004e0ae2c8a606942807a939a60f2b036a746edf8831b1
     container_name: openddil-demo-relay-egress
     ports:
-      - "4197:4197"
+      # Host port 4199, not 4197: the base's cm-intake-01 publishes host port
+      # 4197, and two services of one project cannot publish the same one.
+      # Inside the project the relay still listens on 4197.
+      - "4199:4197"
     volumes:
       - ../openddil-customer-bundle-example/relay/relay-egress.yaml:/relay.yaml:ro
       - ../openddil-customer-bundle-example/dynamic-mappings/egress:/mappings:ro
