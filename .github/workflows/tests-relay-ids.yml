@@ -25,11 +25,18 @@ jobs:
   pytest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # v4 and v5 are the lines this repository's other workflows name by tag.
+      # The two commits are the ones the chart repository's relay image job
+      # pins for the same lines; they were copied from there, and nothing was
+      # read anew for this workflow.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
+      # PyYAML at the version the chart repository's jobs run. pytest is not
+      # pinned to one release in any of the project's workflows; 8.0 is the
+      # floor the projector and stack requirement files give.
       - name: Install
-        run: pip install pytest==9.2.0 pyyaml==6.0.5
+        run: pip install "pytest>=8.0" pyyaml==6.0.2
       - name: Relay consumer identities unchanged
         run: python -m pytest -q -p no:cacheprovider -rs tests/test_relay_ids_unchanged.py
